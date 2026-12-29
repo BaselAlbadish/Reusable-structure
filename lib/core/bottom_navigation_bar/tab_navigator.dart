@@ -1,42 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:nb_utils/nb_utils.dart';
 
-class TabNavigatorRoutes {
-  static const String root = '/';
-  static const String detail = '/detail';
-}
-
+/// Every tab has its own navigator, so it keeps its pages when the user changes the tab.
 class TabNavigator extends StatelessWidget {
-  const TabNavigator({super.key, required this.navigatorKey, required this.item});
+  const TabNavigator({super.key, required this.navigatorKey, required this.page});
 
-  final GlobalKey<NavigatorState>? navigatorKey;
-  final Widget item;
-
-  Map<String, WidgetBuilder> _routeBuilders(BuildContext context) {
-    return {
-      TabNavigatorRoutes.root: (context) => GestureDetector(
-            child: item,
-            onTap: () => _routeBuilders(context)[TabNavigatorRoutes.detail]!(context)
-                .launch(context, pageRouteAnimation: PageRouteAnimation.Scale),
-          ),
-
-      TabNavigatorRoutes.detail: (context) => const Center(
-            child: Text('Detail', style: TextStyle(fontSize: 60.0,color: Colors.teal,fontWeight: FontWeight.bold)),
-          ),
-    };
-  }
+  final GlobalKey<NavigatorState> navigatorKey;
+  final Widget page;
 
   @override
   Widget build(BuildContext context) {
-    final routeBuilders = _routeBuilders(context);
     return Navigator(
       key: navigatorKey,
-      initialRoute: TabNavigatorRoutes.root,
-      onGenerateRoute: (routeSettings) {
-        return MaterialPageRoute(
-          builder: (context) => routeBuilders[routeSettings.name!]!(context),
-        );
-      },
+      onGenerateRoute: (settings) => MaterialPageRoute(builder: (_) => page),
     );
   }
 }

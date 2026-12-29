@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 enum DisplayType { mobile, tablet, error }
 
-
 ///Common breakpoints are :
 ///- 320px — 480px for mobile devices,
 ///- 481px — 768px for iPads & tablets,

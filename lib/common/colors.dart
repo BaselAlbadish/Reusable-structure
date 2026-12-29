@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-export 'wonders_color_extensions.dart';
 
 class AppColors {
   final Color accent1 = Color(0xFFE4935D);

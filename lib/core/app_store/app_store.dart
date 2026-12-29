@@ -35,7 +35,7 @@ class AppStore {
     Functions.printDone("=> Done adding device language .");
 
     int themeIndex = getIntAsync(THEME_MODE_INDEX, defaultValue: 0);
-    isDarkMode = isDarkMode = themeIndex == 1
+    isDarkMode = themeIndex == 1
         ? false
         : themeIndex == 2
             ? true
@@ -50,7 +50,7 @@ class AppStore {
             ? true
             : ui.window.platformBrightness.name == "dark";
 
-    await setValue(THEME_MODE_INDEX, isDarkMode);
+    await setValue(THEME_MODE_INDEX, themeIndex);
   }
 
   Future<void> setLanguage(String val) async {

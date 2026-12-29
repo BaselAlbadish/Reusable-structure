@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
 import 'package:nb_utils/nb_utils.dart';
@@ -13,6 +12,7 @@ enum HttpMethod { GET, POST, DELETE, PUT }
 abstract class NetworkClient {
   Map<String, String> buildHeaderTokens({Map? request}) {
     Map<String, String> header = {
+      "Content-Type": "application/json",
       "language": getIt<AppStore>().selectedLanguageCode,
     };
     return header;
@@ -39,9 +39,9 @@ abstract class NetworkClient {
     } else if (response.statusCode == 500) {
       throw jsonDecode(response.body)["message"];
     } else if (response.statusCode == 403) {
-      throw "ForBidden";
+      throw "Forbidden";
     } else if (response.statusCode == 429) {
-      throw "To many Requests";
+      throw "Too many requests";
     } else if (response.statusCode == 404) {
       throw "Not Found";
     } else {

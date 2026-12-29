@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:nb_utils/nb_utils.dart';
 import 'package:structure/configure_di.dart';
 import 'package:structure/core/app_store/app_store.dart';
 

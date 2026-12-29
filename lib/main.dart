@@ -6,9 +6,13 @@ import 'package:structure/core/logic/global_bloc.dart';
 import 'app_theme.dart';
 import 'configure_di.dart';
 import 'core/app_store/app_store.dart';
+import 'core/bottom_navigation_bar/app.dart';
+import 'core/bottom_navigation_bar/tab_item.dart';
 import 'core/local/app_localization.dart';
 import 'core/local/languages.dart';
 import 'core/local/languages/language_en.dart';
+import 'features/home/home_page.dart';
+import 'features/settings/settings_page.dart';
 
 BaseLanguage language = LanguageEn();
 
@@ -44,7 +48,10 @@ class MyApp extends StatelessWidget {
               supportedLocales: LanguageDataModel.languageLocales(),
               localeResolutionCallback: (locale, supportedLocales) => locale,
               locale: Locale(getIt<AppStore>().selectedLanguageCode),
-              home: const SafeArea(child: Scaffold(body: Placeholder())));
+              home: App(tabs: [
+                TabItem(title: language.home, icon: Icons.home, page: const HomePage()),
+                TabItem(title: language.settings, icon: Icons.settings, page: const SettingsPage()),
+              ]));
         },
       ),
     );

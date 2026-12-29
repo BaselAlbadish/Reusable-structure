@@ -12,4 +12,12 @@ abstract class BaseLanguage {
   static BaseLanguage of(BuildContext context) => Localizations.of<BaseLanguage>(context, BaseLanguage)!;
 
   String get appName;
+
+  String get home;
+
+  String get settings;
+
+  String get details;
+
+  String get darkMode;
 }
